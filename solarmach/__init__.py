@@ -411,12 +411,6 @@ class SolarMACH():
 
         if numbered_markers:
             offset = matplotlib.text.OffsetFrom(leg1, (0.0, 1.0))
-            for i, body_id in enumerate(self.body_dict):
-                yoffset = i*18.7  # 18.5 19.5
-                ax.annotate(i+1, xy=(1, 1), xytext=(18.3, -11-yoffset), color='white',
-                            fontsize="small", weight='heavy', textcoords=offset,
-                            horizontalalignment='center',
-                            verticalalignment='center', zorder=100)
 
         if self.reference_long is not None:
             def legend_arrow(width, height, **_):
