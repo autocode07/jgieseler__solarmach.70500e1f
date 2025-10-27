@@ -256,7 +256,7 @@ class SolarMACH():
                 sep = sep - 360
 
             if sep < -180.:
-                sep = 360 - abs(sep)
+                sep = 360 + abs(sep)
         else:
             sep = np.nan
 
