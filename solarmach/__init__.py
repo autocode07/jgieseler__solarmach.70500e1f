@@ -187,7 +187,7 @@ class SolarMACH():
                     latsep_list.append(lat_sep)
             except ValueError:
                 print('')
-                print('!!! No ephemeris for target "' + str(body) + '" for date ' + self.date)
+                print('!!! No ephemeris for target "' + self.date)
                 body_list.remove(body)
 
         body_dict_short = {sel_key: bodies[sel_key] for sel_key in body_list}
