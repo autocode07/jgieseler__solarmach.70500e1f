@@ -247,7 +247,7 @@ class SolarMACH():
         # old:
         # omega = math.radians(360. / (25.38 * 24 * 60 * 60))  # rot-angle in rad/sec, sidereal period
 
-        tt = dist * AU / vsw
+        tt = dist / vsw
         alpha = math.degrees(omega * tt)
 
         if reference_long is not None:
