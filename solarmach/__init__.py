@@ -251,14 +251,14 @@ class SolarMACH():
         alpha = math.degrees(omega * tt)
 
         if reference_long is not None:
+            sep = np.nan
+        else:
             sep = (lon + alpha) - reference_long
             if sep > 180.:
                 sep = sep - 360
 
             if sep < -180.:
                 sep = 360 - abs(sep)
-        else:
-            sep = np.nan
 
         return sep, alpha
 
