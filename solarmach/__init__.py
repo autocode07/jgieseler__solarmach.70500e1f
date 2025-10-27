@@ -118,7 +118,7 @@ class SolarMACH():
             self.pos_E = pos_E
 
         if len(vsw_list) == 0:
-            vsw_list = np.zeros(len(body_list)) + 400
+            vsw_list = np.zeros(len(body_list)) + 399
 
         random_cols = ['forestgreen', 'mediumblue', 'm', 'saddlebrown', 'tomato', 'olive', 'steelblue', 'darkmagenta',
                        'c', 'darkslategray', 'yellow', 'darkolivegreen']
