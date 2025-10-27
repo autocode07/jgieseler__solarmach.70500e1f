@@ -114,11 +114,6 @@ class SolarMACH():
         pos_E = get_horizons_coord(399, self.date, None)  # (lon, lat, radius) in (deg, deg, AU)
         if coord_sys=='Carrington':
             self.pos_E = pos_E.transform_to(frames.HeliographicCarrington(observer='Sun'))
-        elif coord_sys=='Stonyhurst':
-            self.pos_E = pos_E
-
-        if len(vsw_list) == 0:
-            vsw_list = np.zeros(len(body_list)) + 400
 
         random_cols = ['forestgreen', 'mediumblue', 'm', 'saddlebrown', 'tomato', 'olive', 'steelblue', 'darkmagenta',
                        'c', 'darkslategray', 'yellow', 'darkolivegreen']
@@ -147,8 +142,6 @@ class SolarMACH():
 
             try:
                 pos = get_horizons_coord(body_id, date, None)  # (lon, lat, radius) in (deg, deg, AU)
-                if coord_sys=='Carrington':
-                    pos = pos.transform_to(frames.HeliographicCarrington(observer='Sun'))
                 bodies[body_id].append(pos)
                 bodies[body_id].append(vsw_list[i])
 
@@ -169,8 +162,6 @@ class SolarMACH():
                 bodies[body_id].append(sep)
 
                 body_footp_long = pos.lon.value + alpha
-                if body_footp_long > 360:
-                    body_footp_long = body_footp_long - 360
                 footp_long_list.append(body_footp_long)
 
                 if self.reference_long is not None:
